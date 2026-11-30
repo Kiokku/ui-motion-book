@@ -1,6 +1,6 @@
 # 感知之书 · The Art of Feel
 
-一本面向中文初学者的 UI 与动效设计交互电子书。基于 Emil Kowalski skills 的固定源码快照，每个 skill 一章，共 19 章。独立教学编写，非官方出版物。
+一本面向中文初学者的 UI 与动效设计交互电子书。基于 Emil Kowalski skills 的固定源码快照，每个 skill 一章，共 20 章。独立教学编写，非官方出版物。
 
 ## 阅读
 
@@ -31,13 +31,13 @@
 
 源码：<https://github.com/emilkowalski/skills>
 
-读取日期：2026-11-13。
+读取日期：2026-11-30。
 
-固定提交：`f7ce8c02d6e3c8f0d980a44c57bcc41a40254349`。
+固定提交：`cdc447ac47ade70daa931b5134a56f9ba0b26e95`。
 
 原文快照位于 `sources/emilkowalski-skills/`，MIT 许可保留在原目录及 `public/SOURCE-LICENSE.txt`。每章链接固定提交中的对应 SKILL.md，避免链接跟随上游变化。原作者经验规则与本书的教学解释、简化模型分开呈现。
 
-另参考 [AI for UI 公开 skill 页面](https://aiforui.dev/skills)的用途说明、前后对比和提问方式，按本书学习目标重制实验；不含其另售课程内容。官网目前列出 18 个技能，仓库仍保留 write-swift，本书按仓库收录 19 章。
+另参考 [AI for UI 公开 skill 页面](https://aiforui.dev/skills)的用途说明、前后对比和提问方式，按本书学习目标重制实验；不含其另售课程内容。官网目前列出 19 个技能，仓库仍保留 write-swift，本书按仓库收录 20 章。
 
 教学方法借鉴用户提供的 Matt Pocock teach 哲学：可信知识、主动练习、反馈、检索与间隔复习，不沿用其构建形式。
 
@@ -49,15 +49,15 @@ React + Vite；CSS、SVG、WAAPI/Motion 构建动效。Sonner 提供真实通知
 
 `src/lessons.js`：原有十四章的递进正文、案例与回忆题。
 
-`src/newChapters.js`：新增 choreograph、gestures、remove-animations 与 learn-taste 四章。
+`src/newChapters.js`：新增 choreograph、gestures、remove-animations、learn-taste 与 ask-emil 五章。
 
-`src/SkillBrief.jsx`：全书 19 章的适用场景、产出、提问示例与实验观察问题。
+`src/SkillBrief.jsx`：全书 20 章的适用场景、产出、提问示例与实验观察问题。
 
 `src/ChapterStudy.jsx`、`src/vocabulary.js`：主题导航、案例表、回忆反馈和 91 条可检索词典。
 
 `src/reference.js`：每章的代码、参数或判断流程速查。
 
-`src/Demos.jsx`、`src/LearningLabs.jsx`：19 类章首实验，以及提示气泡、弹层、速度投射和侧栏属性对比。
+`src/Demos.jsx`、`src/LearningLabs.jsx`：20 类章首实验，以及提示气泡、弹层、速度投射和侧栏属性对比。
 
 `src/main.jsx`：阅读、目录、笔记、复习与来源页面。
 

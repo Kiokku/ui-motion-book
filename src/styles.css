@@ -800,6 +800,13 @@ section[id]{scroll-margin-top:88px}
 .taste-options label{display:flex;gap:9px;padding:12px;background:var(--panel);border:1px solid var(--line);border-radius:6px;font-size:12px;line-height:1.8}
 .taste-options input{accent-color:var(--primary);flex-shrink:0;margin:4px 0 0;width:15px;height:15px}
 .taste-document{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--panel);border:1px solid var(--line);border-radius:7px;padding:17px;font-size:12px;line-height:2;min-height:110px}
+.router-scene{margin:16px 0 20px}
+.router-card{background:var(--panel-blue);border:1px solid var(--line);border-radius:7px;padding:18px;display:grid;gap:10px}
+.router-card>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.router-card>div>span{font-size:10px;color:var(--muted)}
+.router-card>div>strong{font-family:'SFMono-Regular',Consolas,monospace;font-size:16px;color:var(--primary)}
+.router-card>p{margin:0;font-size:13px;line-height:1.9;color:var(--ink)}
+.router-card>small{font-size:11px;line-height:1.8;color:var(--muted)}
 .property-window{position:relative;overflow:hidden;height:180px;margin:20px 0;background:var(--bg);border:1px solid var(--line);border-radius:9px}
 .property-body{padding:28px 22px}
 .property-body strong{font-size:13px}

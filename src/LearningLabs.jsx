@@ -77,3 +77,16 @@ export function PropertyStudy({reduce}){
  const [mode,setMode]=useState(1),[open,setOpen]=useState(false);
  return <div className="inline-study property-study"><h3>先辨认布局语义，再比较开销</h3><p>展开侧栏：一种方式挤开正文，另一种方式覆盖正文。它们的布局含义不同，不能为了便宜而直接互换。</p><Choices items={['margin 推开内容','transform 覆盖内容']} value={mode} onChange={setMode}/><div className="property-window"><div className="property-body" style={{marginLeft:mode?0:open?92:0,transition:reduce?'none':'margin-left 240ms ease-out'}}><strong>阅读工作区</strong><i/><i/><i/></div><div className="property-sidebar" style={{transform:`translateX(${open?0:-100}%)`,transition:reduce?'none':'transform 240ms ease-out'}}><span>目 录</span><i/><i/><i/></div></div><button className="small-button" aria-pressed={open} onClick={()=>setOpen(v=>!v)}>{open?'收起示范侧栏':'展开示范侧栏'}</button><Result>{mode?'正文占位不变；侧栏用 transform 覆盖。':'正文 margin-left 改变，布局需要重新计算。'}</Result><p className="source-note">借鉴官网侧栏对比。这里展示真实 CSS 行为，不显示虚构 FPS；掉帧、绘制与合成路径仍需在 DevTools 中录制。教学舞台保留裁切边界。</p></div>
 }
+
+export function RouterStudy(){
+ const [n,setN]=useState(0);
+ const cases=[
+  {label:'布局拿不准',quote:'“这个筛选区该放行内、弹层还是侧栏，嘴上说不清楚。”',flow:'主流程 · 第 1 步探索',skill:'/prototype',why:'设计分歧难以靠口头争论定案时，先在实时比较器里做出几个真正不同的方向。',next:'选定胜出方向后，进入 /pick-ui-library 或 /animate。'},
+  {label:'跟不上手指',quote:'“底部抽屉拖起来有延迟，松手还会突然跳回原位。”',flow:'主流程 · 第 2 步构建',skill:'/gestures',why:'手指操控要求跟踪阶段 1:1 跟随、释放阶段交接速度；抽屉优先看 Base UI Drawer。',next:'构建完成后，用 /mobile-native 在手机上核对滚动与安全区。'},
+  {label:'到处都在动',quote:'“列表太慢了，连快捷键切换命令都在慢慢淡入。”',flow:'存量维护 · 过多动效',skill:'/remove-animations',why:'高频与键盘动作属于减法问题，先移除无收益动效并清理隐藏初态与回调依赖。',next:'保留但实现有误的动画，再交给 /review-animations 审查。'},
+  {label:'说不清哪里怪',quote:'“整个应用感觉有点别扭，但我说不上来到底缺什么。”',flow:'存量维护 · 先追问三选一',skill:'先问：坏 / 缺 / 多？',why:'坏动效用 /improve-animations，缺动效用 /find-animation-opportunities，过多用 /remove-animations。',next:'确认症结属于哪一类后，只推荐对应的唯一入口。'},
+  {label:'不想再犯同错',quote:'“刚才改了好几次阴影和时长，希望下次别再让我重说。”',flow:'主流程 · 第 4 步闭环',skill:'/learn-taste',why:'趁还在同一会话里收集本次纠正与理由，经你确认后写入 DESIGN.md。',next:'只记录获准的规则，不在这一步顺手修改组件代码。'}
+ ];
+ const c=cases[n];
+ return <><Choices items={cases.map(x=>x.label)} value={n} onChange={setN} label="选择现场情境"/><div className="router-scene"><div className="taste-quote"><small>现场原话</small><p>{c.quote}</p></div><div className="router-card"><div><span>{c.flow}</span><strong>{c.skill}</strong></div><p>{c.why}</p><small>下一步：{c.next}</small></div></div><Result><span>原则：先读目标 SKILL.md，再只推荐一个入口或短序列。</span><code>不把二十项清单倒给用户</code></Result></>;
+}

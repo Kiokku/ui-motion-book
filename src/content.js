@@ -1,6 +1,6 @@
 import {lessons} from './lessons.js';
 import {newChapters} from './newChapters.js';
-export const revision = 'f7ce8c02d6e3c8f0d980a44c57bcc41a40254349';
+export const revision = 'cdc447ac47ade70daa931b5134a56f9ba0b26e95';
 export const sourceRoot = `https://github.com/emilkowalski/skills/blob/${revision}/skills`;
 const chapterLevels = {
  'emil-design-eng': '入门友好',
@@ -9,6 +9,7 @@ const chapterLevels = {
  'prototype': '入门友好',
  'break-ui': '入门友好',
  'learn-taste': '入门友好',
+ 'ask-emil': '入门友好',
  'animate': '需前端基础',
  'animation-performance': '需前端基础',
  'apple-design': '需前端基础',
@@ -86,7 +87,7 @@ export const chapters = [
   [
    "把目的写成运动配方",
    "确认需要动画后，再决定属性、起止值、曲线和时长。属性是发生变化的量，例如缩放或透明度；起止值说明从哪里变到哪里。缓动描述“时间怎样分配到进度”：ease-out 起步快、逐渐停下，适合原文偏好的入退场；ease-in-out 两端放缓，适合屏幕上的移动或形变；ease 适合颜色和悬停变化；linear 适合匀速过程。",
-   "原文反对 UI 使用慢起步的 ease-in，并提供更有力度的自定义曲线，如 cubic-bezier(.23,1,.32,1)。按钮按压以 100–160ms、提示以 125–200ms、下拉以 150–250ms 为起点。常见 UI 尽量低于 300ms；原文也给较大模态层、抽屉 200–500ms 的范围，所以这些数值需要按任务解释。",
+   "原文反对 UI 使用慢起步的 ease-in，并提供更有力度的自定义曲线 token（如 var(--ease-out) 对应 cubic-bezier(.23,1,.32,1)）。按钮按压以 100–160ms、提示以 125–200ms、下拉以 150–250ms 为起点。常见 UI 尽量低于 300ms；模态层、抽屉、sheet（200–500ms）与 Sonner 风格通知（400ms ease）是原文记录的例外，使用时仍需按任务解释。",
    "感知速度和真实耗时要分开：较快的初始回应可能让人感觉更及时，却不会加快网络。原文还以加载指示器转速说明这种感知差异；不要用更忙碌的运动掩盖不明确的等待状态。下面把总时长固定，只比较曲线如何改变前半段。"
   ],
   [
@@ -105,7 +106,7 @@ export const chapters = [
    "进阶工具：移动、裁切与内容交接",
    "translateY(100%) 按元素自身高度位移，适合高度随内容变化的抽屉；百分比不是父容器高度。transform-origin 决定缩放、旋转的参考点。rotateX、rotateY 配合 preserve-3d 可以组织立体变换，但只有需要表达深度时才值得承担复杂性。",
    "clip-path 改变的是可见区域。inset(top right bottom left) 四个值从四边向内裁切；inset(0 100% 0 0) 到 inset(0 0 0 0) 就是从左向右揭示。它不把旁边内容推开。原文用它实现标签高亮的双层裁切、长按确认、滚动揭示和前后图比较；下方用同一图形示意裁切范围。",
-   "两个状态交叉淡化时，如果两份内容重叠得不自然，应先检查变化是否同步，再尝试轻微 blur，例如 2px，桥接视觉差异；模糊有成本，不宜大面积或过重。@starting-style 可在浏览器支持时声明新元素的入场起点。列表错峰通常相隔 30–80ms，只改变启动时刻，不能阻止用户提前操作。"
+   "两个状态交叉淡化时，如果两份内容重叠得不自然，应先检查变化是否同步，再尝试轻微 blur，例如 2px，桥接视觉差异；模糊有成本，不宜大面积或过重。@starting-style 可在浏览器支持时声明新元素的入场起点。列表错峰通常相隔 30–80ms，采用非等距间隔并遵循每容器一层入场（详见 choreograph），只改变启动时刻，不能阻止用户提前操作。"
   ],
   [
    "手势：位置之外，还有速度与边界",
@@ -117,7 +118,7 @@ export const chapters = [
    "性能：先理解代价，再相信“流畅”",
    "浏览器大致经历布局、绘制、合成。transform 与 opacity 通常更容易走合成路径；width、height、padding 等可能反复触发布局和绘制。它们是成本不同的工具：真实手风琴若要推开下文，单纯缩放并不能替代高度变化。",
    "原文提醒：在包含很多子项的父元素上逐帧更新可继承 CSS 变量，可能扩大样式重算；只让必要元素更新 transform 可以缩小范围。新版原文还补充版本边界：Motion 14.2 起，HTML 元素的 x/y/scale/rotate 独立变换可走加速路径；旧版在页面繁忙时可考虑完整 transform 字符串。布局动画、onUpdate、惯性与逐帧 motion value 仍需检查主线程工作。浏览器与使用方式也会影响结果，不能只凭属性名保证 GPU 加速。",
-   "预先确定的 CSS 或 WAAPI（Web Animations API，浏览器提供的程序化动画接口）动画，在符合合成条件时可能在主线程忙碌期间继续运行；JavaScript 逐帧更新则容易被长任务打断。先录制真实操作，关联脚本、布局与掉帧，再选择工具。裁切和模糊也要测量；对于原文中语气绝对的性能说法，本书将其作为有适用条件的优化建议来解释。"
+   "预先确定的 CSS 或 WAAPI（Web Animations API，浏览器提供的程序化动画接口）动画，在作用在 transform/opacity 等合成属性时可交给合成线程，从而在主线程忙碌期间保持流畅；JavaScript 逐帧更新则容易被长任务打断。先录制真实操作，关联脚本、布局与掉帧，再选择工具。裁切和模糊也要测量；对于原文中语气绝对的性能说法，本书将其作为有适用条件的优化建议来解释。"
   ],
   [
    "可访问性是配方的一部分",
@@ -564,6 +565,7 @@ export const chapters = [
 ...newChapters
 ].map(c=>({...c,level:chapterLevels[c.id]}));
 export const glossary = [
+ ['技能路由','Skill routing','先辨认问题属于主流程、存量维护、底层参考还是独立分支，再选出当下最合适的一个技能或短序列。','ask-emil'],
  ['编排','Choreography','决定多个运动对象的角色、先后、重叠和静止，让同一事件成为清楚的一次回应。','choreograph'],
  ['并行','Together','相互关联的变化同时开始，例如退出项淡出时兄弟项立即补位。','choreograph'],
  ['重叠','Overlap','后一个动作在前一个结束前启动；适合有阅读顺序但能同时显示的内容。','choreograph'],

@@ -22,7 +22,7 @@ const topics={
  'animation-performance':[[/Why This Matters/,/Operating Posture/,/Hard Rules/,/The Frame Budget/],[/The Symptom Table/,/Workflow/,/Phase 1/],[/What You Animate/],[],[/Where It Runs/,/Should You Avoid JS/],[/React:/,/Two Traps/],[/will-change/],[/Phase 2/,/Phase 3/]],
  'animation-vocabulary':[[/Quick Start/,/Instructions/,/Examples/,/Glossary/],[/Entrances & Exits/],[/Sequencing & Timing/,/Movement & Transforms/,/Easing/],[/Transitions Between/],[/^Scroll /,/Feedback & Interaction/,/Spring Animations/],[/Looping & Ambient/,/Polish & Effects/,/^Performance/],[],[/Principles to Know/]],
  'apple-design':[[/The Core Idea/],[/Response/,/Direct manipulation/],[/Interruptibility/,/Behavior over animation/],[/Velocity handoff/,/Momentum projection/],[/Spatial consistency/,/Hint in/,/Rubber-banding/,/Gesture design/],[/Frame-level/,/Materials & depth/],[/Multimodal/,/Reduced motion/],[/Typography/],[/Design foundations/,/Process/,/Quick Reference/]],
- 'review-animations':[[/Operating Posture/],[/The Ten/],[],[],[/Aggressive Escalation/,/Remedial Preference/],[/Required Output/,/Findings table/,/Verdict/],[/Guidelines/]],
+ 'review-animations':[[/Operating Posture/],[/The Ten/],[],[],[/Aggressive Escalation/,/Remedial Preference/],[/Required Output/,/Findings table/,/Verdict/],[]],
  'improve-animations':[[/Operating Posture/,/Hard Rules/],[/Workflow/,/Phase 1/],[/Phase 2/],[/Phase 3/],[],[/Phase 4/],[/Invocation Variants/],[/Tone/]],
  'find-animation-opportunities':[[/Operating Posture/,/Hard Rules/],[/Workflow/],[/Where to Hunt/],[/The Gate/],[/Required Output/,/Opportunities table/],[/Rejected candidates/,/Verdict/],[/Tone/]],
  'prototype':[[/Operating Posture/,/Hard Rules/],[/Workflow/,/Phase 1/,/Phase 2/,/Phase 3/],[],[/Phase 4/],[/Phase 5/],[/Phase 6/,/Invocation Variants/,/Tone/]],
@@ -34,7 +34,8 @@ const topics={
  'choreograph':[[/Operating Posture/,/Hard Rules/],[/Cast the Elements/],[/Pick the Relationship/,/Together, by default/],[/Overlap: the stagger/],[/Sync Secondary/,/Adapt Timing/],[/Sequence: when to wait/,/Direction and Exits/],[/Interruption/,/Attention Loops/,/Reduced Motion/],[/Implementation/,/Workflow/,/Required Output/,/Part 1/,/Part 2/,/Part 3/,/Tone/]],
  'gestures':[[/First decision/,/The two phases/],[/Track phase/],[/Release phase/],[/Interruptibility/,/Motion drag props/],[/Linked values/],[/Spatial consistency/,/Touch checklist/],[/Sheets without/,/Hold gestures/],[/Reduced motion/,/When it still/]],
  'remove-animations':[[/Operating Posture/,/Hard Rules/],[/The Gate/],[/Reducing/],[/Removal Hazards/],[],[/Cleanup/],[/Required Output/,/Part 1/,/Part 2/,/Part 3/],[/Where to Hunt/,/Workflow/,/Tone/]],
- 'learn-taste':[[/Hard Rules/],[/Workflow/,/Phase 1/],[/Phase 2/],[/Phase 3/],[],[/Phase 4/,/Make it a check/],[/Phase 5/,/Phase 6/,/Required Output/,/Rules to add/,/Needs your answer/,/Conflicts/,/Skipped/],[/Invocation Variants/]]
+ 'learn-taste':[[/Hard Rules/],[/Workflow/,/Phase 1/],[/Phase 2/],[/Phase 3/],[],[/Phase 4/,/Make it a check/],[/Phase 5/,/Phase 6/,/Required Output/,/Rules to add/,/Needs your answer/,/Conflicts/,/Skipped/],[/Invocation Variants/]],
+ 'ask-emil':[[],[/The main flow/],[],[/^Upkeep:/],[/References underneath/],[/^Standalone$/],[/Common situations/],[]]
 };
 
 // A few long source sections contain several separately taught concepts.
@@ -42,7 +43,8 @@ const topics={
 const paragraphSteps={
  'review-animations':[[/^5\. \*\*Origin/,2,'来源、连续与性能'],[/^8\. \*\*Accessibility/,3,'可访问性、时序与协调']],
  'write-swift':[[/^- \*\*Enums are/,2,'枚举与互斥状态'],[/^\*\*Noncopyable types/,2,'唯一所有权'],[/^\*\*Cancellation is cooperative/,8,'取消与回调桥接']],
- 'ask-sonner':[[/^\*\*Multiple toasters/,5,'多个通知出口'],[/^\*\*Close callbacks/,3,'关闭原因'],[/^\*\*Icons/,4,'图标'],[/^\*\*Theme/,5,'主题']]
+ 'ask-sonner':[[/^\*\*Multiple toasters/,5,'多个通知出口'],[/^\*\*Close callbacks/,3,'关闭原因'],[/^\*\*Icons/,4,'图标'],[/^\*\*Theme/,5,'主题']],
+ 'ask-emil':[[/^3\. \*\*Try to break it/,2,'检验与闭环']]
 };
 
 export function skillDocument(chapter){

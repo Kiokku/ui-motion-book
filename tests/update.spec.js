@@ -3,12 +3,12 @@ import {readdir,readFile} from 'node:fs/promises';
 import AxeBuilder from '@axe-core/playwright';
 import {chapters,revision} from '../src/content.js';
 
-test('all nineteen upstream skills have complete teaching chapters and exact source identity',async()=>{
+test('all twenty upstream skills have complete teaching chapters and exact source identity',async()=>{
  const ids=await readdir('sources/emilkowalski-skills/skills');
  expect(chapters.map(c=>c.id).sort()).toEqual(ids.sort());
- expect(new Set(chapters.map(c=>c.id)).size).toBe(19);
- expect(revision).toBe('f7ce8c02d6e3c8f0d980a44c57bcc41a40254349');
- for(const c of chapters.slice(-4)){
+ expect(new Set(chapters.map(c=>c.id)).size).toBe(20);
+ expect(revision).toBe('cdc447ac47ade70daa931b5134a56f9ba0b26e95');
+ for(const c of chapters.slice(-5)){
   expect(c.sections.length).toBeGreaterThanOrEqual(8);
   expect(c.sections.every(([, ...paragraphs])=>paragraphs.length>=2)).toBeTruthy();
   expect(c.recall).toHaveLength(3);
@@ -21,7 +21,7 @@ test('existing learning records survive the chapter expansion and use the new to
  await page.goto('/#cover');
  await page.evaluate(()=>localStorage.setItem('feel-book-v1',JSON.stringify({notes:{animate:'旧版笔记仍可阅读'},progress:{animate:{due:Date.now()+86400000,round:0}},last:'animate'})));
  await page.reload();
- await expect(page.locator('.sidebar-footer')).toContainText('1 / 19');
+ await expect(page.locator('.sidebar-footer')).toContainText('1 / 20');
  await page.getByRole('button',{name:'继续上次阅读',exact:true}).click();
  await expect(page.locator('#notes')).toHaveValue('旧版笔记仍可阅读');
  await expect(page.getByRole('button',{name:'已练习',exact:true})).toBeDisabled();
@@ -124,9 +124,20 @@ test('taste exercise rejects unsupported rules and requires explicit confirmatio
  await page.getByRole('button',{name:'重置练习',exact:true}).click();await expect(page.locator('.taste-document')).toContainText('尚未写入');
 });
 
+test('ask-emil router lab recommends one focused skill and clarifies ambiguous upkeep symptoms',async({page})=>{
+ await page.goto('/#ask-emil');
+ await expect(page.locator('.router-card strong')).toHaveText('/prototype');
+ await page.getByRole('button',{name:'到处都在动',exact:true}).click();
+ await expect(page.locator('.router-card strong')).toHaveText('/remove-animations');
+ await page.getByRole('button',{name:'说不清哪里怪',exact:true}).click();
+ await expect(page.locator('.router-card')).toContainText('improve-animations');
+ await expect(page.locator('.router-card')).toContainText('find-animation-opportunities');
+ await expect(page.locator('.router-card')).toContainText('remove-animations');
+});
+
 test('new interaction states and task briefs stay accessible and readable on a small phone',async({page})=>{
  await page.setViewportSize({width:320,height:900});
- for(const id of ['choreograph','gestures','remove-animations','learn-taste','animate','apple-design','emil-design-eng','animation-performance']){
+ for(const id of ['choreograph','gestures','remove-animations','learn-taste','ask-emil','animate','apple-design','emil-design-eng','animation-performance']){
   await page.goto('/#'+id);
   await page.locator('.skill-brief>summary').click();
   await page.locator('.skill-brief .prompt-example>summary').click();
