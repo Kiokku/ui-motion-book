@@ -830,3 +830,9 @@ section[id]{scroll-margin-top:88px}
  .cover-actions,.cover-meta{display:none}
  .contents-group{break-inside:avoid}
 }
+
+.workflow-layout .chapter-main{margin-inline:auto}
+.workflow-case ol{padding-inline-start:1.7em}
+.workflow-case li{padding-inline-start:.35em;margin-bottom:1em}
+.workflow-case li p{margin-top:.25em}
+.workflow-case a{text-decoration:underline;text-underline-offset:.2em}

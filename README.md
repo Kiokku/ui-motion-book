@@ -1,6 +1,6 @@
 # 感知之书 · The Art of Feel
 
-一本面向中文初学者的 UI 与动效设计交互电子书。基于 Emil Kowalski skills 的固定源码快照，每个 skill 一章，共 20 章。独立教学编写，非官方出版物。
+一本面向中文初学者的 UI 与动效设计交互电子书。基于 Emil Kowalski skills 的固定源码快照，包含 20 个技能章和第 21 章「三条工作流：从需求到验收」。独立教学编写，非官方出版物。
 
 ## 阅读
 
@@ -37,7 +37,7 @@
 
 原文快照位于 `sources/emilkowalski-skills/`，MIT 许可保留在原目录及 `public/SOURCE-LICENSE.txt`。每章链接固定提交中的对应 SKILL.md，避免链接跟随上游变化。原作者经验规则与本书的教学解释、简化模型分开呈现。
 
-另参考 [AI for UI 公开 skill 页面](https://aiforui.dev/skills)的用途说明、前后对比和提问方式，按本书学习目标重制实验；不含其另售课程内容。官网目前列出 19 个技能，仓库仍保留 write-swift，本书按仓库收录 20 章。
+另参考 [AI for UI 公开 skill 页面](https://aiforui.dev/skills)的用途说明、前后对比和提问方式，按本书学习目标重制实验；不含其另售课程内容。官网目前列出 19 个技能，仓库仍保留 write-swift，本书按仓库收录 20 个技能章。第 21 章另用报价版本比较、生产排单台和移动收货地址三个案例讲解官网工作流。
 
 教学方法借鉴用户提供的 Matt Pocock teach 哲学：可信知识、主动练习、反馈、检索与间隔复习，不沿用其构建形式。
 
@@ -51,7 +51,7 @@ React + Vite；CSS、SVG、WAAPI/Motion 构建动效。Sonner 提供真实通知
 
 `src/newChapters.js`：新增 choreograph、gestures、remove-animations、learn-taste 与 ask-emil 五章。
 
-`src/SkillBrief.jsx`：全书 20 章的适用场景、产出、提问示例与实验观察问题。
+`src/SkillBrief.jsx`：20 个技能章的适用场景、产出、提问示例与实验观察问题。
 
 `src/ChapterStudy.jsx`、`src/vocabulary.js`：主题导航、案例表、回忆反馈和 91 条可检索词典。
 

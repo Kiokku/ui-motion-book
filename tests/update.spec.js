@@ -21,7 +21,7 @@ test('existing learning records survive the chapter expansion and use the new to
  await page.goto('/#cover');
  await page.evaluate(()=>localStorage.setItem('feel-book-v1',JSON.stringify({notes:{animate:'旧版笔记仍可阅读'},progress:{animate:{due:Date.now()+86400000,round:0}},last:'animate'})));
  await page.reload();
- await expect(page.locator('.sidebar-footer')).toContainText('1 / 20');
+ await expect(page.locator('.sidebar-footer')).toContainText('1 / 21');
  await page.getByRole('button',{name:'继续上次阅读',exact:true}).click();
  await expect(page.locator('#notes')).toHaveValue('旧版笔记仍可阅读');
  await expect(page.getByRole('button',{name:'已练习',exact:true})).toBeDisabled();
