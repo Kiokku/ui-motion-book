@@ -58,9 +58,12 @@ section[id]{scroll-margin-top:88px}
 .nav-group{margin-bottom:24px}
 .nav-group>p{font-size:12px;font-weight:600;color:var(--ink);margin:0 9px 9px;padding-bottom:10px;border-bottom:1px solid var(--line);display:flex;gap:10px}
 .nav-group>p>span{color:var(--muted);min-width:14px;font-size:11px;font-weight:400}
-.chapter-num{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0}
-.sidebar nav button.active .chapter-num{color:var(--primary)}
-.nav-check{margin-left:auto;color:var(--success)}
+.sidebar nav .nav-group button{align-items:flex-start;padding:9px}
+.chapter-num{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;flex-shrink:0;padding-top:3px}
+.nav-label{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.nav-label small{font-family:'SFMono-Regular',Consolas,monospace;font-size:10px;line-height:1.35;color:var(--muted);font-weight:400;overflow-wrap:anywhere}
+.sidebar nav button.active .chapter-num,.sidebar nav button.active .nav-label small{color:var(--primary)}
+.nav-check{margin-left:auto;margin-top:4px;color:var(--success);flex-shrink:0}
 .search-empty{font-size:12px;padding:10px}
 .sidebar-footer{padding:17px 10px 0;font-size:11px;color:var(--muted);border-top:1px solid var(--line)}
 .sidebar-footer>div:first-child{display:flex;justify-content:space-between}
@@ -660,7 +663,6 @@ section[id]{scroll-margin-top:88px}
  .chapter-english{font-size:15px;margin:10px 0 16px}
  .chapter-lead{font-size:15px}
  .chapter-meta{font-size:10px;gap:12px}
- .chapter-meta>span:nth-child(2){display:none}
  .chapter-meta>a{margin-left:auto}
  .chapter-header{padding-bottom:18px}
  .learning-goal{padding:15px 0;margin-bottom:27px}

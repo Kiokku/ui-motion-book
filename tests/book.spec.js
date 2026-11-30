@@ -113,8 +113,13 @@ test('cover renders, replays and survives a chapter round trip',async({page})=>{
  await expect(page.locator('.cover h1')).toContainText('感觉');
  await page.getByRole('button',{name:'重播封面动效'}).click();
  await expect(page.locator('.cover-study .curve-plot svg')).toBeVisible();
- await page.getByRole('button',{name:'开始感受',exact:true}).click();
+ await page.getByRole('button',{name:'从序章开始',exact:true}).click();
+ await expect(page.locator('#skill-background')).toBeInViewport();
+ await page.locator('.nav-group button',{hasText:'emil-design-eng'}).click();
  await expect(page.locator('.chapter-header h1')).toBeVisible();
+ await expect(page.locator('.chapter-meta')).toContainText('入门友好');
+ await page.locator('.nav-group button',{hasText:'write-swift'}).click();
+ await expect(page.locator('.chapter-meta')).toContainText('Swift 专项');
  await page.getByRole('button',{name:'序 · 从看见，到感知',exact:true}).click();
  await expect(page.locator('.cover h1')).toContainText('感觉');
  expect(errors).toEqual([]);

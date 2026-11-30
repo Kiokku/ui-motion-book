@@ -2,6 +2,27 @@ import {lessons} from './lessons.js';
 import {newChapters} from './newChapters.js';
 export const revision = 'f7ce8c02d6e3c8f0d980a44c57bcc41a40254349';
 export const sourceRoot = `https://github.com/emilkowalski/skills/blob/${revision}/skills`;
+const chapterLevels = {
+ 'emil-design-eng': '入门友好',
+ 'animation-vocabulary': '入门友好',
+ 'find-animation-opportunities': '入门友好',
+ 'prototype': '入门友好',
+ 'break-ui': '入门友好',
+ 'learn-taste': '入门友好',
+ 'animate': '需前端基础',
+ 'animation-performance': '需前端基础',
+ 'apple-design': '需前端基础',
+ 'review-animations': '需前端基础',
+ 'improve-animations': '需前端基础',
+ 'mobile-native': '需前端基础',
+ 'choreograph': '需前端基础',
+ 'gestures': '需前端基础',
+ 'remove-animations': '需前端基础',
+ 'pick-ui-library': '需 React 基础',
+ 'ask-sonner': '需 React 基础',
+ 'animate-expo': 'Expo / RN 专项',
+ 'write-swift': 'Swift 专项',
+};
 export const chapters = [
 {
  "id": "emil-design-eng",
@@ -541,7 +562,7 @@ export const chapters = [
  ...lessons["ask-sonner"]
 },
 ...newChapters
-];
+].map(c=>({...c,level:chapterLevels[c.id]}));
 export const glossary = [
  ['编排','Choreography','决定多个运动对象的角色、先后、重叠和静止，让同一事件成为清楚的一次回应。','choreograph'],
  ['并行','Together','相互关联的变化同时开始，例如退出项淡出时兄弟项立即补位。','choreograph'],
